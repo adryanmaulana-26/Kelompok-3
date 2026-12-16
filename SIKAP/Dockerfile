@@ -1,7 +1,7 @@
 FROM php:8.3-apache
 
-# Aktifkan mod_rewrite & nonaktifkan mpm_event agar Apache tidak bentrok saat startup
-RUN a2dismod mpm_event mpm_worker || true \
+# Paksa hanya mpm_prefork dan rewrite yang aktif agar tidak bentrok More than one MPM loaded
+RUN rm -f /etc/apache2/mods-enabled/mpm_*.load /etc/apache2/mods-enabled/mpm_*.conf \
     && a2enmod mpm_prefork rewrite
 
 # Arahkan DocumentRoot Apache ke folder public Laravel
@@ -29,5 +29,5 @@ RUN mkdir -p /var/www/html/database \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/database
 
-# Jalankan migrasi otomatis & sesuaikan port Railway saat container menyala
-CMD php artisan migrate --force && sed -i "s/80/${PORT:-80}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && apache2-foreground
+# Pastikan MPM tunggal tetap bersih saat startup, jalankan migrasi, & sesuaikan port Railway
+CMD rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* && php artisan migrate --force && sed -i "s/80/${PORT:-80}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && apache2-foreground
