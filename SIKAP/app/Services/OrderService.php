@@ -17,9 +17,10 @@ class OrderService
 {
     public function getOrCreateToday(): OrderDay
     {
-        return OrderDay::firstOrCreate([
-            'work_date' => today()->toDateString(),
-        ]);
+        $today = today()->toDateString();
+
+        return OrderDay::whereDate('work_date', $today)->first()
+            ?? OrderDay::create(['work_date' => $today]);
     }
 
     public function getDays()
