@@ -109,6 +109,17 @@
             overflow: hidden;
         }
 
+        .mobile-header-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+        }
+
         /* ==============================
            BRAND VERTIKAL
         ============================== */
@@ -125,6 +136,7 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 
             flex-shrink: 0;
+            width: 100%;
         }
 
         .logo-mark {
@@ -176,6 +188,14 @@
         /* ==============================
            SIDEBAR NAVIGATION
         ============================== */
+
+        .sidebar-drawer {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
 
         .sidebar-navigation {
             flex: 1;
@@ -842,54 +862,101 @@
             .sidebar {
                 width: 100%;
                 height: auto;
-                max-height: 190px;
-
-                padding: 12px 15px 10px;
-
+                max-height: none;
+                padding: 12px 16px;
                 overflow: visible;
                 flex-shrink: 0;
+                z-index: 50;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            }
+
+            .mobile-header-bar {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
             }
 
             .logo-container {
-                flex-direction: column;
+                flex-direction: row;
                 align-items: center;
-                gap: 9px;
-                padding: 5px 3px 12px;
+                justify-content: flex-start;
+                text-align: left;
+                gap: 11px;
+                padding: 0;
+                border-bottom: none;
+                width: auto;
             }
 
             .logo-mark {
-                width: 75px;
-                height: 75px;
-                border-radius: 17px;
+                width: 44px;
+                height: 44px;
+                padding: 4px;
+                border-radius: 11px;
             }
 
             .brand {
-                text-align: center;
+                text-align: left;
             }
 
             .brand h2 {
-                font-size: 13px;
+                font-size: 14px;
+                line-height: 1.2;
             }
 
             .brand p {
-                font-size: 9px;
-                margin-top: 3px;
+                font-size: 10px;
+                margin-top: 2px;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 12px;
+                background: rgba(255, 255, 255, 0.14);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 10px;
+                color: var(--white);
+                font-size: 12px;
+                font-weight: 600;
+                flex-shrink: 0;
+            }
+
+            .mobile-menu-toggle svg {
+                width: 18px;
+                height: 18px;
+                stroke: currentColor;
+            }
+
+            .sidebar-drawer {
+                display: none;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                max-height: 72vh;
+                overflow-y: auto;
+            }
+
+            .sidebar.is-open .sidebar-drawer {
+                display: flex;
             }
 
             .sidebar-navigation {
-                padding-top: 7px;
-                overflow-x: auto;
-                overflow-y: hidden;
+                padding-top: 0;
+                overflow: visible;
             }
 
             .menu-title {
-                display: none;
+                display: block;
+                margin: 0 4px 8px;
             }
 
             .menu {
-                display: flex;
-                width: max-content;
-                gap: 5px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                gap: 8px;
             }
 
             .menu li {
@@ -897,21 +964,31 @@
             }
 
             .menu a {
-                min-height: 36px;
-                padding: 8px 11px;
-                gap: 7px;
-                white-space: nowrap;
-                font-size: 10px;
+                min-height: 44px;
+                padding: 10px 12px;
+                gap: 9px;
+                white-space: normal;
+                line-height: 1.3;
+                font-size: 11.5px;
+                background: rgba(255, 255, 255, 0.06);
             }
 
             .menu-icon,
             .menu-icon svg {
-                width: 15px;
-                height: 15px;
+                width: 16px;
+                height: 16px;
             }
 
             .sidebar-bottom {
-                display: none;
+                display: block;
+                margin-top: 12px;
+                padding-top: 12px;
+            }
+
+            .sidebar-bottom button {
+                justify-content: center;
+                min-height: 42px;
+                font-size: 12px;
             }
 
             .main {
@@ -921,7 +998,7 @@
             }
 
             .topbar {
-                min-height: 68px;
+                min-height: 62px;
                 padding: 10px 17px;
                 gap: 10px;
             }
@@ -934,6 +1011,7 @@
             .user-info {
                 padding: 7px 9px;
                 border-radius: 9px;
+                gap: 7px;
             }
 
             .topbar h3 {
@@ -942,10 +1020,6 @@
 
             .header-time {
                 font-size: 9px;
-            }
-
-            .user-info {
-                gap: 7px;
             }
 
             .user-name {
@@ -957,7 +1031,7 @@
             }
 
             .content {
-                padding: 21px 17px;
+                padding: 20px 16px;
             }
 
             .welcome h1 {
@@ -1050,189 +1124,205 @@
          SIDEBAR
     ============================== -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="appSidebar">
 
-        <!-- BRAND -->
-        <div class="logo-container">
+        <!-- BRAND & MOBILE TOGGLE -->
+        <div class="mobile-header-bar">
+            <div class="logo-container">
 
-            <div class="logo-mark">
-                <img
-                    src="{{ asset('images/logo-psc.png') }}"
-                    alt="Logo PSC Coffee"
-                >
+                <div class="logo-mark">
+                    <img
+                        src="{{ asset('images/logo-psc.png') }}"
+                        alt="Logo PSC Coffee"
+                    >
+                </div>
+
+                <div class="brand">
+                    <h2>PSC COFFEE</h2>
+                    <p>Universitas Samudra</p>
+                </div>
+
             </div>
 
-            <div class="brand">
-                <h2>PSC COFFEE</h2>
-                <p>Universitas Samudra</p>
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="sidebarDrawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <!-- DRAWER: NAVIGATION & LOGOUT -->
+        <div class="sidebar-drawer" id="sidebarDrawer">
+
+            <!-- NAVIGATION -->
+            <div class="sidebar-navigation">
+
+                <p class="menu-title">Menu Utama</p>
+
+                <ul class="menu">
+
+                    <!-- DASHBOARD -->
+                    <li>
+                        <a href="{{ route('dashboard') }}"
+                           class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <rect x="3" y="3" width="8" height="8" rx="2"/>
+                                    <rect x="13" y="3" width="8" height="5" rx="2"/>
+                                    <rect x="13" y="10" width="8" height="11" rx="2"/>
+                                    <rect x="3" y="13" width="8" height="8" rx="2"/>
+                                </svg>
+                            </span>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                    </li>
+
+                    <!-- MANAJEMEN MENU -->
+                    <li>
+                        <a href="{{ url('/produk') }}"
+                           class="{{ request()->is('produk*') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M4 7h16l-1.5 13h-13L4 7Z"/>
+                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                                    <path d="M8 13h8"/>
+                                    <path d="M8 16h5"/>
+                                </svg>
+                            </span>
+
+                            <span>Manajemen Menu</span>
+
+                        </a>
+                    </li>
+
+                    <!-- KAS & OPERASIONAL -->
+                    <li>
+                        <a href="{{ route('kas-operasional') }}"
+                           class="{{ request()->routeIs('kas-operasional') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <rect x="2.5" y="5" width="19" height="15" rx="2"/>
+                                    <path d="M2.5 10h19"/>
+                                    <path d="M16 15h2"/>
+                                    <path d="M6 5V3h12v2"/>
+                                </svg>
+                            </span>
+
+                            <span>Kas & Operasional</span>
+
+                        </a>
+                    </li>
+
+                    <!-- PESANAN -->
+                    <li>
+                        <a href="{{ route('pesanan.index') }}"
+                            class="{{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M4 7h16l-1.5 13h-13L4 7Z"/>
+                                    <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+                                    <path d="M9 13h.01M15 13h.01"/>
+                                </svg>
+                            </span>
+
+                            <span>Pesanan</span>
+
+                        </a>
+                    </li>
+
+                    <!-- LAPORAN -->
+                    <li>
+                        <a href="{{ route('laporan') }}"
+                           class="{{ request()->routeIs('laporan') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M4 19V5"/>
+                                    <path d="M4 19h17"/>
+                                    <path d="m7 15 4-4 3 2 5-7"/>
+                                </svg>
+                            </span>
+
+                            <span>Laporan</span>
+
+                        </a>
+                    </li>
+
+                    <!-- DIGITAL TWIN -->
+                    <li>
+                        <a href="{{ route('digital-twin') }}"
+                           class="{{ request()->routeIs('digital-twin') ? 'active' : '' }}">
+
+                            <span class="menu-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/>
+                                    <path d="m3.5 12 8.5 4.5 8.5-4.5"/>
+                                    <path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>
+                                </svg>
+                            </span>
+
+                            <span>Digital Twin</span>
+
+                        </a>
+                    </li>
+
+                </ul>
+
             </div>
 
-        </div>
+            <!-- LOGOUT -->
+            <div class="sidebar-bottom">
 
-        <!-- NAVIGATION -->
-        <div class="sidebar-navigation">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
 
-            <p class="menu-title">Menu Utama</p>
+                    <button type="submit">
 
-            <ul class="menu">
-
-                <!-- DASHBOARD -->
-                <li>
-                    <a href="{{ route('dashboard') }}"
-                       class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
+                        <span class="logout-icon">
                             <svg viewBox="0 0 24 24" fill="none"
                                  stroke-width="1.8"
                                  stroke-linecap="round"
                                  stroke-linejoin="round">
-                                <rect x="3" y="3" width="8" height="8" rx="2"/>
-                                <rect x="13" y="3" width="8" height="5" rx="2"/>
-                                <rect x="13" y="10" width="8" height="11" rx="2"/>
-                                <rect x="3" y="13" width="8" height="8" rx="2"/>
+                                <path d="M10 17l5-5-5-5"/>
+                                <path d="M15 12H3"/>
+                                <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
                             </svg>
                         </span>
 
-                        <span>Dashboard</span>
+                        <span>Logout</span>
 
-                    </a>
-                </li>
+                    </button>
 
-                <!-- MANAJEMEN MENU -->
-                <li>
-                    <a href="{{ url('/produk') }}"
-                       class="{{ request()->is('produk*') ? 'active' : '' }}">
+                </form>
 
-                        <span class="menu-icon">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-                                <path d="M4 7h16l-1.5 13h-13L4 7Z"/>
-                                <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-                                <path d="M8 13h8"/>
-                                <path d="M8 16h5"/>
-                            </svg>
-                        </span>
-
-                        <span>Manajemen Menu</span>
-
-                    </a>
-                </li>
-
-                <!-- KAS & OPERASIONAL -->
-                <li>
-                    <a href="{{ route('kas-operasional') }}"
-                       class="{{ request()->routeIs('kas-operasional') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-                                <rect x="2.5" y="5" width="19" height="15" rx="2"/>
-                                <path d="M2.5 10h19"/>
-                                <path d="M16 15h2"/>
-                                <path d="M6 5V3h12v2"/>
-                            </svg>
-                        </span>
-
-                        <span>Kas & Operasional</span>
-
-                    </a>
-                </li>
-
-                <!-- PESANAN -->
-                <li>
-                    <a href="{{ route('pesanan.index') }}"
-                        class="{{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-                                <path d="M4 7h16l-1.5 13h-13L4 7Z"/>
-                                <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-                                <path d="M9 13h.01M15 13h.01"/>
-                            </svg>
-                        </span>
-
-                        <span>Pesanan</span>
-
-                    </a>
-                </li>
-
-                <!-- LAPORAN -->
-                <li>
-                    <a href="{{ route('laporan') }}"
-                       class="{{ request()->routeIs('laporan') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-                                <path d="M4 19V5"/>
-                                <path d="M4 19h17"/>
-                                <path d="m7 15 4-4 3 2 5-7"/>
-                            </svg>
-                        </span>
-
-                        <span>Laporan</span>
-
-                    </a>
-                </li>
-
-                <!-- DIGITAL TWIN -->
-                <li>
-                    <a href="{{ route('digital-twin') }}"
-                       class="{{ request()->routeIs('digital-twin') ? 'active' : '' }}">
-
-                        <span class="menu-icon">
-                            <svg viewBox="0 0 24 24" fill="none"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-                                <path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/>
-                                <path d="m3.5 12 8.5 4.5 8.5-4.5"/>
-                                <path d="m3.5 16.5 8.5 4.5 8.5-4.5"/>
-                            </svg>
-                        </span>
-
-                        <span>Digital Twin</span>
-
-                    </a>
-                </li>
-
-            </ul>
-
-        </div>
-
-        <!-- LOGOUT -->
-        <div class="sidebar-bottom">
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-
-                <button type="submit">
-
-                    <span class="logout-icon">
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke-width="1.8"
-                             stroke-linecap="round"
-                             stroke-linejoin="round">
-                            <path d="M10 17l5-5-5-5"/>
-                            <path d="M15 12H3"/>
-                            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
-                        </svg>
-                    </span>
-
-                    <span>Logout</span>
-
-                </button>
-
-            </form>
+            </div>
 
         </div>
 
@@ -1300,7 +1390,7 @@
 </div>
 
 <!-- ==============================
-     JAVASCRIPT TANGGAL DAN JAM
+     JAVASCRIPT TANGGAL, JAM & MENU MOBILE
 ============================== -->
 
 <script>
@@ -1334,6 +1424,16 @@
     updateDateTime();
 
     setInterval(updateDateTime, 1000);
+
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const appSidebar = document.getElementById('appSidebar');
+
+    if (mobileMenuToggle && appSidebar) {
+        mobileMenuToggle.addEventListener('click', function () {
+            const isOpen = appSidebar.classList.toggle('is-open');
+            mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    }
 </script>
 
 </body>
