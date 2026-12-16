@@ -1,37 +1,26 @@
-# Menggunakan image resmi PHP 8.3 dengan Apache
 FROM php:8.3-apache
 
-# Mengaktifkan mod_rewrite Apache (wajib untuk Laravel/CodeIgniter/routing modern)
+# Aktifkan mod_rewrite & arahkan DocumentRoot Apache ke folder public Laravel
 RUN a2enmod rewrite
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
+RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
-# Instalasi dependensi sistem & ekstensi PHP yang umum dipakai
+# Instalasi dependensi & ekstensi PHP
 RUN apt-get update && apt-get install -y \
-    git \
-    unzip \
-    libzip-dev \
-    libpng-dev \
-    libonig-dev \
-    libxml2-dev \
+    git unzip libzip-dev libpng-dev libonig-dev libxml2-dev \
     && docker-php-ext-install pdo_mysql mysqli mbstring zip exif pcntl bcmath gd \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Menyalin Composer resmi langsung dari image Composer terbaru
+# Salin Composer & file project
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-# Mengatur direktori kerja di dalam container
 WORKDIR /var/www/html
-
-# Menyalin seluruh file project dari GitHub/lokal ke container
 COPY . /var/www/html
 
-# Menginstal dependensi PHP langsung di lingkungan PHP 8.3 (abaikan jika tidak pakai Composer)
-RUN if [ -f "composer.json" ]; then composer install --no-dev --optimize-autoloader; fi
+# Instal dependensi PHP 8.3 & atur izin folder storage/cache Laravel
+RUN composer install --no-dev --optimize-autoloader
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# Mengatur hak akses folder agar web server bisa menulis cache/upload
-RUN chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
-
-# Membuka port 80 untuk akses HTTP
-EXPOSE 80
+# Jalankan migrasi otomatis & sesuaikan port Railway saat container menyala
+CMD php artisan migrate --force && sed -i "s/80/${PORT:-80}/g" /etc/apache2/ports.conf /etc/apache2/sites-available/000-default.conf && apache2-foreground
