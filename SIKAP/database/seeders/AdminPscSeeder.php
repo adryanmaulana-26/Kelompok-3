@@ -15,7 +15,7 @@ class AdminPscSeeder extends Seeder
             [
                 'name' => 'Admin PSC',
                 'email' => 'adminpsc@sikap.local',
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'adminpsc123')),
+                'password' => Hash::make('psccoffee2026'),
             ]
         );
     }
