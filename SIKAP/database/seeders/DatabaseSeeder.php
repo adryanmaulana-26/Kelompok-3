@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Kosongkan Test User default agar tidak error NOT NULL username
+        $this->call([
+            AdminPscSeeder::class,
+            DigitalTwinTableSeeder::class,
+        ]);
     }
 }
