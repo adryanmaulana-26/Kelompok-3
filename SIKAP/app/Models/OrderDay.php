@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class OrderDay extends Model
 {
@@ -16,6 +17,22 @@ class OrderDay extends Model
         return [
             'work_date' => 'date',
         ];
+    }
+
+    public static function firstOrCreate(array $attributes = [], array $values = [])
+    {
+        if (isset($attributes['work_date'])) {
+            $date = Carbon::parse($attributes['work_date'])->toDateString();
+            $existing = static::whereDate('work_date', $date)->first();
+
+            if ($existing) {
+                return $existing;
+            }
+
+            $attributes['work_date'] = $date;
+        }
+
+        return static::query()->firstOrCreate($attributes, $values);
     }
 
     public function orders(): HasMany
